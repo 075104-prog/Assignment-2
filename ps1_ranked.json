@@ -1,0 +1,55 @@
+[
+  {
+    "$match": {
+      "cancellation_eligible": 1
+    }
+  },
+  {
+    "$group": {
+      "_id": "$market_segment",
+      "bookings": {
+        "$sum": 1
+      },
+      "cancelled": {
+        "$sum": "$is_canceled"
+      }
+    }
+  },
+  {
+    "$match": {
+      "bookings": {
+        "$gte": 100
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "segment": "$_id",
+      "bookings": 1,
+      "cancelled": 1,
+      "rate_pct": {
+        "$round": [
+          {
+            "$multiply": [
+              {
+                "$divide": [
+                  "$cancelled",
+                  "$bookings"
+                ]
+              },
+              100
+            ]
+          },
+          4
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "rate_pct": -1,
+      "segment": 1
+    }
+  }
+]

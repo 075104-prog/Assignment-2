@@ -1,0 +1,5 @@
+cleaned_data/cleaned_data.json
+.env
+.env.*
+__pycache__/
+.venv/

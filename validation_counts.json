@@ -1,0 +1,40 @@
+{
+  "raw_rows": 119390,
+  "clean_rows": 119390,
+  "raw_columns": 32,
+  "clean_columns": 44,
+  "exact_repeat_rows_after_first": 31994,
+  "all_rows_in_identical_groups": 40165,
+  "missing_raw": {
+    "children": 4,
+    "country": 488,
+    "agent": 16340,
+    "company": 112593
+  },
+  "missing_clean": {
+    "children": 4,
+    "agent": 16340,
+    "company": 112593,
+    "adr": 1,
+    "total_guests": 4,
+    "estimated_room_revenue": 45002
+  },
+  "zero_guests": 180,
+  "zero_nights": 715,
+  "negative_adr": 1,
+  "adr_over_1000": 1,
+  "raw_canceled": 44224,
+  "raw_non_canceled": 75166,
+  "cancellation_population": 119210,
+  "cancellations": 44199,
+  "cancellation_rate_pct": 37.0766,
+  "revenue_population": 74388,
+  "revenue_nights": 254282,
+  "estimated_room_revenue": 25986976.03,
+  "arrival_start": "2015-07-01",
+  "arrival_end": "2017-08-31",
+  "hotel_counts": {
+    "City Hotel": 79330,
+    "Resort Hotel": 40060
+  }
+}

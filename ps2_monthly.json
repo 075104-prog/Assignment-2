@@ -1,0 +1,51 @@
+[
+  {
+    "$match": {
+      "revenue_eligible": 1,
+      "arrival_date_year": 2016
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "month": "$arrival_year_month",
+        "hotel": "$hotel"
+      },
+      "bookings": {
+        "$sum": 1
+      },
+      "nights": {
+        "$sum": "$total_nights"
+      },
+      "revenue": {
+        "$sum": {
+          "$multiply": [
+            "$adr",
+            "$total_nights"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "month": "$_id.month",
+      "hotel": "$_id.hotel",
+      "bookings": 1,
+      "nights": 1,
+      "revenue": {
+        "$round": [
+          "$revenue",
+          2
+        ]
+      }
+    }
+  },
+  {
+    "$sort": {
+      "month": 1,
+      "hotel": 1
+    }
+  }
+]
