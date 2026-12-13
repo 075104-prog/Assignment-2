@@ -21,8 +21,5 @@ Individual assignment: two distinct business problems analysed with MongoDB quer
 | `inferences.md` | Findings, business meaning, recommendations, limitations |
 | `clean_validate.py` | Reproducible cleaning |
 
-## Reproduce
-From `assignment2/`, run `pip install -r requirements.txt`, then `python clean_validate.py` and `python verify_results.py`. To generate the typed newline-delimited JSON for MongoDB import, use `python clean_validate.py --json`. The generated JSON is excluded from Git because it exceeds 100 MB. Both complete CSV files are included; raw records remain unchanged. Import only one cleaned format into an empty `hotel_booking_db.bookings` collection. Verify 119,390 documents. Connect to Atlas using your own credentials. In mongosh, run `load("/absolute/path/to/assignment2/mongodb_queries.js")`; or paste each JSON pipeline in Compass Aggregations TEXT mode and click Run (not preview). The script is read-only and prints reconciliation checks. No database credentials are included.
-
 ## Source, licence and attribution
 Hotel Booking Demand, distributed by Jesse Mostipak on Kaggle: https://www.kaggle.com/jessemostipak/hotel-booking-demand (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Original research: Nuno Antonio, Ana de Almeida and Luis Nunes (2019), *Hotel booking demand datasets*, Data in Brief 22, 41–49, https://doi.org/10.1016/j.dib.2018.11.126. Data covers two Portuguese hotels and arrivals from July 2015 to August 2017. 
